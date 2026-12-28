@@ -494,6 +494,7 @@ h2 {
 .process,
 .financing,
 .testimonials,
+.faq,
 .visit,
 .cta-final {
   padding: clamp(4rem, 9vw, 6.5rem) 1.25rem;
@@ -502,10 +503,20 @@ h2 {
 .inventory,
 .process,
 .testimonials,
+.faq,
 .visit,
 .cta-final {
   max-width: 1180px;
   margin-inline: auto;
+}
+
+.inline-link {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.inline-link:hover {
+  text-decoration: underline;
 }
 
 /* Inventory */
@@ -804,6 +815,66 @@ cite {
   color: var(--amber);
 }
 
+/* FAQ */
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  background: rgba(21, 26, 32, 0.65);
+  padding: 0 1.1rem;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.05rem 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--amber);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.faq-item[open] summary::after {
+  content: "–";
+}
+
+.faq-item p {
+  margin: 0 0 1.1rem;
+  color: var(--ink-muted);
+  max-width: 46rem;
+}
+
+.visit-areas {
+  margin: 0 0 1.5rem;
+  color: var(--ink-muted);
+  max-width: 28rem;
+}
+
+.footer-nap {
+  margin: 0.45rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.footer-nap a {
+  color: var(--amber);
+}
+
 /* Visit */
 .visit-layout {
   display: grid;
@@ -910,7 +981,7 @@ cite {
   text-transform: uppercase;
 }
 
-.footer-inner p:last-child {
+.footer-inner > div > p:not(.footer-brand) {
   margin: 0;
   color: var(--ink-soft);
   font-size: 0.9rem;

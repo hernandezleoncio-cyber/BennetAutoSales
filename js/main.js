@@ -1,4 +1,16 @@
 (() => {
+  const origin = window.location.origin;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && origin) {
+    canonical.setAttribute("href", origin + "/");
+  }
+  document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').forEach((tag) => {
+    const value = tag.getAttribute("content");
+    if (value && value.startsWith("/")) {
+      tag.setAttribute("content", origin + value);
+    }
+  });
+
   const header = document.querySelector("[data-header]");
   const toggle = document.querySelector("[data-menu-toggle]");
   const mobileNav = document.querySelector("[data-mobile-nav]");

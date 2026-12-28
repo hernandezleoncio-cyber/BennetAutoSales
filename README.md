@@ -41,6 +41,24 @@ Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
 npx netlify-cli deploy --dir=. --prod
 ```
 
+## SEO
+
+The site is set up for local searches like “used trucks Rogers AR”:
+
+- Title, meta description, Open Graph, and Twitter cards
+- `AutoDealer` + `FAQPage` JSON-LD with NAP, hours, and geo
+- `robots.txt` and `sitemap.xml`
+- On-page headings, FAQ, and name/address/phone in the footer
+
+After the live domain is known (Netlify URL or a custom domain):
+
+1. Put the full `https://…` address in `sitemap.xml` (`<loc>`) and in `robots.txt` (`Sitemap:`)
+2. Submit the sitemap in [Google Search Console](https://search.google.com/search-console)
+3. Claim or update the Google Business Profile so the name, address, phone, and hours match this site
+4. Replace sample inventory with real vehicles, photos, and prices
+
+On-page ranking still depends on a live URL, matching listings, and real inventory.
+
 ## Notes for the pitch
 
 - Inventory vehicles are **sample placeholders** (clearly labeled) — swap for real lot photos/pricing next.
